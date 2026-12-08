@@ -6,9 +6,9 @@ export const createFootballDataRoutes = (getFootballData: GetFootballData): expr
     const router = express.Router();
     const controllers = createFootballDataController(getFootballData);
 
-    router.get('/areas', controllers.getAreas);
+    // router.get('/areas', controllers.getAreas);
 
-    router.get('/areas/:id', controllers.getArea);
+    // router.get('/areas/:id', controllers.getArea);
 
 
     router.get('/competitions', controllers.getCompetitions);
