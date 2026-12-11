@@ -1,9 +1,9 @@
 export interface ApiTeamSummaryOutput {
     id: number;
     name: string;
-    shortName?: string | null;
-    tla?: string | null;
-    crest?: string | null;
+    shortName?: string;
+    tla?: string;
+    crest?: string;
 }
 
 export interface ApiAreaOutput {
@@ -14,21 +14,21 @@ export interface ApiAreaOutput {
 export interface ApiCompetitionSummaryOutput {
     id: number;
     name: string;
-    code?: string | null;
+    code?: string;
     type?: string;
-    emblem?: string | null;
+    emblem?: string;
 }
 
 export interface ApiSeasonOutput {
     id: number;
     startDate: string;
     endDate: string;
-    winner?: { name: string; crest?: string | null } | null;
+    winner?: { name: string; crest?: string | null };
 }
 
 export interface ApiCompetitionOutput extends ApiCompetitionSummaryOutput {
     area?: ApiAreaOutput;
-    currentSeason?: ApiSeasonOutput | null;
+    currentSeason?: ApiSeasonOutput;
     seasons?: ApiSeasonOutput[];
 }
 
@@ -37,18 +37,18 @@ export type ApiTeamOutput = ApiTeamSummaryOutput;
 export interface ApiPersonOutput {
     id: number;
     name: string;
-    position?: string | null;
+    position?: string;
 }
 
 export interface ApiMatchOutput {
     id: number;
     utcDate: string;
     status: string;
-    matchday?: number | null;
+    matchday?: number;
     homeTeam: ApiTeamSummaryOutput;
     awayTeam: ApiTeamSummaryOutput;
     score?: {
-        fullTime?: { home?: number | null; away?: number | null };
+        fullTime?: { home?: number; away?: number | null };
     };
 }
 
@@ -67,8 +67,8 @@ export interface ApiScorerOutput {
     player: ApiPersonOutput;
     team: { name: string };
     goals: number;
-    assists?: number | null;
-    penalties?: number | null;
+    assists?: number;
+    penalties?: number;
 }
 
 export interface ApiStandingsOutput {

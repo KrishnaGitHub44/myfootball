@@ -4,9 +4,7 @@ import { z } from 'zod';
 const emptyQuery = z.object({});
 
 
-const positiveInteger = z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().positive().safe());
-const nonNegativeInteger = z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().nonnegative().safe());
-const positiveId = z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().positive().safe());
+const positiveInteger = z.string().regex(/^\d+$/).transform(Number);
 
 const text = z.string().trim().min(1);
 const competitionId = z.string().trim();
@@ -19,7 +17,7 @@ export const AreasApiInputSchema = z.object({
 
 export const AreaApiInputSchema = z.object({ 
     params: z.object({
-         id: positiveId }).strict(), 
+         id: positiveInteger }).strict(), 
          query: emptyQuery 
     }).strict();
 
@@ -80,18 +78,18 @@ export const TeamsApiInputSchema = z.object({
     params: z.object({}).strict(),
      query: z.object({ 
         limit: positiveInteger.optional(), 
-        offset: nonNegativeInteger.optional() }).strict() 
+        offset: positiveInteger.optional() }).strict() 
     }).strict();
 
 export const TeamApiInputSchema = z.object({
      params: z.object({
-         id: positiveId }).strict(),
+         id: positiveInteger }).strict(),
          query: emptyQuery 
     }).strict();
 
 export const TeamMatchesApiInputSchema = z.object({
      params: z.object({ 
-        id: positiveId }).strict(),
+        id: positiveInteger }).strict(),
          query: z.object({ 
             dateFrom: text.optional(), 
             dateTo: text.optional(), 
@@ -104,21 +102,21 @@ export const TeamMatchesApiInputSchema = z.object({
 
 export const PersonApiInputSchema = z.object({
      params: z.object({
-         id: positiveId }).strict(),
+         id: positiveInteger }).strict(),
           query: emptyQuery 
     }).strict();
 
 
 export const PersonMatchesApiInputSchema = z.object({
      params: z.object({
-         id: positiveId }).strict(), 
+         id: positiveInteger }).strict(), 
          query: z.object({
              dateFrom: text.optional(), 
              dateTo: text.optional(),
               status: text.optional(), 
               competitions: text.optional(),
                limit: positiveInteger.optional(), 
-               offset: nonNegativeInteger.optional(),
+               offset: positiveInteger.optional(),
                 lineup: z.enum(['STARTING', 'BENCH']).optional(), 
                 e: z.enum(['GOAL', 'ASSIST', 'SUB_IN', 'SUB_OUT']).optional()
             }).strict() 
@@ -137,13 +135,13 @@ export const MatchesApiInputSchema = z.object({
 
 export const MatchApiInputSchema = z.object({ 
     params: z.object({ 
-        id: positiveId }).strict(), 
+        id: positiveInteger }).strict(), 
         query: emptyQuery 
     }).strict();
 
 export const HeadToHeadApiInputSchema = z.object({ 
     params: z.object({
-         id: positiveId }).strict(),
+         id: positiveInteger }).strict(),
           query: z.object({ 
             limit: positiveInteger.optional(),
              dateFrom: text.optional(),

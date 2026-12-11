@@ -3,15 +3,15 @@ import { TeamSummary } from './Team';
 export type MatchStatus = string;
 
 export interface Scoreline {
-    home?: number | null;
-    away?: number | null;
+    home?: number;
+    away?: number;
 }
 
 export interface Match {
     id: number;
     utcDate: string;
     status: MatchStatus;
-    matchday?: number | null;
+    matchday?: number;
     homeTeam: TeamSummary;
     awayTeam: TeamSummary;
     score?: {

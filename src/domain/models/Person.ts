@@ -1,5 +1,5 @@
 export interface Person {
     id: number;
     name: string;
-    position?: string | null;
+    position?: string;
 }
